@@ -6,6 +6,19 @@
   <meta name="description" content="An ELLIS UnConference 2026 tutorial on the shared ideas behind neural processes, amortized Bayesian optimization, tabular foundation models and simulation-based inference. Paris, 8 December 2026.">
   <meta name="theme-color" content="#ffffff">
   <title>Amortized probabilistic ML · ELLIS UnConference 2026</title>
+  <link rel="canonical" href="https://acerbilab.org/ellis2026-amortized-tutorial/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <!-- Link previews (Slack, Bluesky, LinkedIn, X). Image addresses must be absolute. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://acerbilab.org/ellis2026-amortized-tutorial/">
+  <meta property="og:title" content="Amortized probabilistic ML">
+  <meta property="og:description" content="How neural processes, simulation-based inference and tabular foundation models are the same thing. A tutorial at ELLIS UnConference 2026 in Paris on 8 December 2026.">
+  <meta property="og:image" content="https://acerbilab.org/ellis2026-amortized-tutorial/images/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The title of the tutorial below the banner plot: a network's predictions drawn over the exact Bayesian predictions.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="part1/live/predictive.css">
   <link rel="stylesheet" href="styles.css">
   <script defer src="part1/live.js"></script>
@@ -20,12 +33,32 @@
       Live.mount({ getRevealElement: () => document, getCurrentSlide: () => null, on() {} });
       const next = document.querySelector('.banner [data-act="new"]');
       if (next) next.textContent = "New";
+      // The (?) after New. Hover shows the explanation. A click or tap keeps it open until the next click elsewhere or Escape.
+      const bar = document.querySelector(".banner .pr-bar"), tip = document.getElementById("banner-tip");
+      if (!bar || !tip) return;
+      const help = document.createElement("button");
+      help.type = "button";
+      help.className = "help";
+      help.textContent = "?";
+      help.setAttribute("aria-label", "About this plot");
+      help.setAttribute("aria-describedby", "banner-tip");
+      bar.append(help, tip);
+      const show = (open) => tip.classList.toggle("open", open);
+      help.addEventListener("click", (e) => { e.stopPropagation(); show(!tip.classList.contains("open")); });
+      // While the explanation is open, a click elsewhere only closes it, and does not also add a point to the plot.
+      document.addEventListener("click", (e) => {
+        if (!tip.classList.contains("open") || tip.contains(e.target) || e.target === help) return;
+        show(false);
+        e.stopPropagation();
+      }, true);
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") show(false); });
     });
   </script>
 </head>
 <body>
   <main id="main">
     <div class="demo banner wrap" data-live="pr-optimum" data-seed="251" data-points="6" data-height="250" data-main-label="network" data-ref-label="exact"></div>
+    <p class="banner-tip" id="banner-tip" role="tooltip">Predictions of a small transformer trained on datasets drawn from a Gaussian process prior. It takes the points on the plot as context and predicts <i>y</i> at every <i>x</i> in one forward pass. The shaded band and solid line are the network's 90% interval and mean. The outlined band and dashed line are the exact Bayesian predictions under the same prior. Click to add or remove points.</p>
     <section class="hero wrap" aria-labelledby="title">
       <p class="event-context">A tutorial at <a href="https://ellis-unconference.github.io/">ELLIS UnConference 2026</a></p>
       <h1 id="title">Amortized probabilistic ML</h1>

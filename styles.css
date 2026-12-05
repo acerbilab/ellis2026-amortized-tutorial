@@ -42,20 +42,27 @@ p + p { margin-top: .9rem; }
 .demo { --surface: #fff; --surface-2: #f2f4f6; --ink: #252525; --ink-2: #555; --muted: #6b6b6b; --line: #e6e6e6; --line-2: #cfcfcf;
   --fn: #a3a8ae; --face: #294d6b; --face-t: #1d3a52;
   --font-display: Georgia, "Times New Roman", serif; --font-body: Arial, sans-serif; --font-mono: Consolas, "Courier New", monospace; }
-.banner { position: relative; display: flex; flex-direction: column; gap: .5rem; padding-top: 1.5rem; overflow: hidden; }
+/* overflow-x: clip cuts the plot's right margin and still lets the tooltip extend below the banner. */
+.banner { position: relative; display: flex; flex-direction: column; gap: .5rem; padding-top: 1.5rem; overflow-x: clip; }
 .banner + .hero { padding-top: 1.5rem; }
 /* The plot without axes. The negative margins remove the space the plot keeps for tick labels (58, 34 and 34 of its 1000 units). */
 .banner .plot { display: block; width: 110.13%; height: auto; margin: 0 0 -3.74% -6.39%; cursor: crosshair; }
 .banner svg .pr-tick, .banner svg .pr-axt, .banner svg .pr-grid, .banner svg .pr-axis { display: none; }
 .banner svg .ctx { fill: #252525; stroke: #fff; stroke-width: 1.5; }
 /* The legend and the New button sit in the top right corner of the plot. Clicks elsewhere in the corner pass through to the plot. */
-.banner .pr-bar { position: absolute; top: 1.5rem; right: 0; min-height: 0; gap: 1.2rem; padding: .15rem .4rem; background: rgb(255 255 255 / .85); pointer-events: none; }
+.banner .pr-bar { position: absolute; z-index: 1; top: 1.5rem; right: 0; min-height: 0; gap: 1.2rem; padding: .15rem .4rem; background: rgb(255 255 255 / .85); pointer-events: none; }
 .banner .pr-bar .legend { order: -1; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.2rem; font: .8125rem/1.5 Arial, sans-serif; color: #555; }
 .banner .legend > span { display: inline-flex; align-items: center; gap: .4rem; }
 .banner [data-act="reset"], .banner [data-act="clear"], .banner .pr-foot { display: none; }
 .banner .btn { pointer-events: auto; appearance: none; font: .8125rem Arial, sans-serif; color: #294d6b; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; cursor: pointer; }
 .banner .btn:hover { color: #111; }
 .banner .btn:focus-visible { outline: 2px solid #294d6b; outline-offset: 2px; }
+.banner .help { pointer-events: auto; appearance: none; width: 1.15rem; height: 1.15rem; padding: 0; border: 1px solid #294d6b; border-radius: 50%; background: #fff; color: #294d6b; font: .75rem/1 Arial, sans-serif; cursor: pointer; }
+.banner .help:hover { color: #111; border-color: #111; }
+.banner .help:focus-visible { outline: 2px solid #294d6b; outline-offset: 2px; }
+.banner-tip { display: none; }
+.banner .banner-tip { position: absolute; top: 100%; right: 0; width: min(24rem, calc(100vw - 2rem)); margin: .3rem 0 0; padding: .6rem .75rem; pointer-events: auto; background: #fff; border: 1px solid #ddd; box-shadow: 0 2px 8px rgb(0 0 0 / .12); font: .8125rem/1.5 Arial, sans-serif; color: #252525; }
+.banner .help:hover ~ .banner-tip, .banner .help:focus-visible ~ .banner-tip, .banner .banner-tip.open { display: block; }
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 2rem); }
   .hero { padding-top: 2rem; }
