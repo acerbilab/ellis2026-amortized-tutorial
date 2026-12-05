@@ -1,0 +1,74 @@
+* { box-sizing: border-box; }
+html { color-scheme: light; scroll-padding-top: 1.5rem; }
+body { margin: 0; background: #fff; color: #252525; font: 1rem/1.65 Georgia, "Times New Roman", serif; overflow-wrap: anywhere; }
+a { color: #294d6b; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { color: #111; }
+a:focus-visible, summary:focus-visible { outline: 2px solid #294d6b; outline-offset: 4px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.2; font-weight: 400; }
+h2 { font-size: 1.5rem; font-weight: 400; margin-bottom: 1rem; }
+h3 { font-size: 1rem; line-height: 1.5; }
+p + p { margin-top: .9rem; }
+.wrap { width: min(880px, calc(100% - 3rem)); margin-inline: auto; }
+.hero { padding-block: 2.5rem 2rem; }
+.event-context { color: #294d6b; font-size: 1.15rem; line-height: 1.5; margin-bottom: 1rem; text-wrap: balance; }
+.event-context a { color: inherit; }
+.subtitle { max-width: 760px; font-size: 1.35rem; line-height: 1.5; margin-top: .8rem; }
+.event-details { color: #555; margin-top: 1.25rem; font: .9375rem/1.7 Arial, sans-serif; }
+.introduction { padding-bottom: 2rem; }
+.section { padding-block: 1.8rem; border-top: 1px solid #ddd; }
+.programme-table { width: 100%; border-collapse: collapse; }
+.programme-table th { text-align: left; font-weight: 600; }
+.programme-table th, .programme-table td { padding: .8rem 0; border-bottom: 1px solid #ddd; vertical-align: top; }
+.programme-table tbody tr:last-child td { border-bottom: 0; }
+.programme-table th:first-child, .programme-table td:first-child { width: 125px; padding-right: 1.25rem; overflow-wrap: normal; }
+.programme-table td:first-child { font: .875rem/1.7 Arial, sans-serif; color: #555; }
+.programme-table summary { display: block; list-style: none; cursor: pointer; color: #294d6b; min-height: 2.75rem; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.programme-table summary::-webkit-details-marker { display: none; }
+.programme-table summary:hover { color: #111; }
+.programme-table details p { margin-top: .5rem; }
+.speakers { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(9rem, calc((100% - 4.5rem) / 4))), 1fr)); gap: 1.5rem; }
+.speakers > li { min-width: 0; }
+.speakers > li > img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center top; margin-bottom: .7rem; }
+#luigi > img { object-position: right center; }
+.speakers a { display: inline-block; line-height: 1.4; }
+.speakers p { color: #555; font: .875rem/1.5 Arial, sans-serif; margin-top: .35rem; }
+.affiliation-logos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1.65fr .7fr 1.1fr 1fr 1.1fr; align-items: center; gap: 1.5rem; }
+.affiliation-logos a { display: flex; align-items: center; justify-content: center; }
+.affiliation-logos img { display: block; width: 100%; height: auto; max-height: 100px; object-fit: contain; }
+.research-logos { grid-template-columns: minmax(0, 280px) minmax(0, 364px); justify-content: center; margin-top: 1.5rem; }
+.affiliation-logos .nyu-logo { width: 94px; max-width: 100%; padding: 6px; background: #57068c; }
+/* The banner: the pr-optimum plot of part1/live/predictive.js. The variables replace the deck's colours and fonts. */
+.demo { --surface: #fff; --surface-2: #f2f4f6; --ink: #252525; --ink-2: #555; --muted: #6b6b6b; --line: #e6e6e6; --line-2: #cfcfcf;
+  --fn: #a3a8ae; --face: #294d6b; --face-t: #1d3a52;
+  --font-display: Georgia, "Times New Roman", serif; --font-body: Arial, sans-serif; --font-mono: Consolas, "Courier New", monospace; }
+.banner { position: relative; display: flex; flex-direction: column; gap: .5rem; padding-top: 1.5rem; overflow: hidden; }
+.banner + .hero { padding-top: 1.5rem; }
+/* The plot without axes. The negative margins remove the space the plot keeps for tick labels (58, 34 and 34 of its 1000 units). */
+.banner .plot { display: block; width: 110.13%; height: auto; margin: 0 0 -3.74% -6.39%; cursor: crosshair; }
+.banner svg .pr-tick, .banner svg .pr-axt, .banner svg .pr-grid, .banner svg .pr-axis { display: none; }
+.banner svg .ctx { fill: #252525; stroke: #fff; stroke-width: 1.5; }
+/* The legend and the New button sit in the top right corner of the plot. Clicks elsewhere in the corner pass through to the plot. */
+.banner .pr-bar { position: absolute; top: 1.5rem; right: 0; min-height: 0; gap: 1.2rem; padding: .15rem .4rem; background: rgb(255 255 255 / .85); pointer-events: none; }
+.banner .pr-bar .legend { order: -1; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.2rem; font: .8125rem/1.5 Arial, sans-serif; color: #555; }
+.banner .legend > span { display: inline-flex; align-items: center; gap: .4rem; }
+.banner [data-act="reset"], .banner [data-act="clear"], .banner .pr-foot { display: none; }
+.banner .btn { pointer-events: auto; appearance: none; font: .8125rem Arial, sans-serif; color: #294d6b; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; cursor: pointer; }
+.banner .btn:hover { color: #111; }
+.banner .btn:focus-visible { outline: 2px solid #294d6b; outline-offset: 2px; }
+@media (max-width: 600px) {
+  .wrap { width: calc(100% - 2rem); }
+  .hero { padding-top: 2rem; }
+  .programme-table th:first-child, .programme-table td:first-child { width: 100px; padding-right: .8rem; }
+  .speakers { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); gap: 1.5rem 1rem; }
+  .affiliation-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1.5rem; }
+  .affiliation-logos img { max-height: 72px; }
+  .affiliation-logos .logo-helsinki { grid-column: 1 / -1; }
+  .logo-helsinki img { width: 230px; max-width: 100%; max-height: none; }
+  .research-logos { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); margin-top: .75rem; }
+}
+@media print {
+  .wrap { width: 100%; }
+  .hero, .section { padding-block: 1rem; }
+  .programme-table tr { break-inside: avoid; }
+}

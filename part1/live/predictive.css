@@ -1,0 +1,58 @@
+/* Predictive plots of Part 1 (live/predictive.js): slides 10, 12 and 17. Colours come from deck.css. */
+.pr { gap: 10px; }
+.pr-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 36px; }
+.pr-bar .legend { margin-left: 14px; gap: 22px; }
+.pr-bar .pr-note { margin-left: auto; }
+.pr-sw { width: 26px; height: 14px; flex: none; overflow: visible; }
+.pr-foot { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; white-space: nowrap; min-height: 22px; font-size: 16px; color: var(--ink-2); }
+.pr-note { font-size: 15px; color: var(--muted); }
+.pr-flash { margin-left: 16px; color: var(--face-t); }
+
+svg .pr-grid { stroke: var(--line); stroke-width: 1; }
+svg .pr-grid.zero { stroke: var(--line-2); }
+svg .pr-axis { stroke: var(--line-2); stroke-width: 1.2; }
+svg .pr-tick { font: 16px var(--font-mono); fill: var(--muted); }
+svg .pr-axt { font: italic 23px var(--font-display); fill: var(--ink-2); }
+svg .pr-lbl { font: 16px var(--font-body); fill: var(--muted); font-style: normal; }
+svg .pr-lbl-f { font: 500 18px var(--font-body); fill: var(--face-t); }
+svg .pr-title { font: 20px var(--font-display); fill: var(--ink); }
+svg .pr-m { font-family: var(--font-display); font-style: italic; }
+svg .pr-lbl-f .pr-m { font-size: 21px; }
+svg .pr-sub { font-size: 14px; font-style: italic; }
+svg .pr-msg { font: 21px var(--font-body); fill: var(--ink-2); }
+svg .pr-msg.sub { font-size: 18px; fill: var(--muted); }
+svg .pr-halo { paint-order: stroke; stroke: var(--surface); stroke-width: 6px; stroke-linejoin: round; }
+
+/* Bands: the slide's predictor is a filled band and a reference predictor is an outline. */
+svg .pr-band { fill: var(--face); fill-opacity: .2; stroke: none; }
+svg .pr-mean { stroke: var(--face); stroke-width: 3; fill: none; stroke-linejoin: round; }
+svg .pr-ref-band { fill: var(--ink); fill-opacity: .045; stroke: none; }
+svg .pr-ref-edge { stroke: var(--ink-2); stroke-width: 1.6; fill: none; stroke-linejoin: round; }
+svg .pr-ref-mean { stroke: var(--ink-2); stroke-width: 1.8; stroke-dasharray: 7 5; fill: none; }
+
+/* Slide 10: bins, query and target. */
+svg .pr-bin { fill: var(--face); fill-opacity: .38; }
+svg .pr-bin.hit { fill: var(--face-t); fill-opacity: 1; }
+svg .pr-query { stroke: var(--face); stroke-width: 1.8; stroke-dasharray: 6 5; }
+svg .pr-link { stroke: var(--face-t); stroke-width: 1.6; stroke-dasharray: 2 4; }
+svg .fn.pr-faint { opacity: .7; }
+
+/* A fragment that only drives a step of a component. */
+.pr-silent { display: none; }
+.pr-lab { font-style: normal; }
+
+/* Slide 17 holds the equations and the plot. Its spacing is tighter. */
+.pr-tight .frame { gap: 14px; }
+.pr-tight .eqs { gap: 12px; }
+.pr-tight .eqs > div { gap: 4px; }
+.pr-tight .eq-note { max-width: none; }
+.pr-tight .note { margin-top: auto; }
+
+/* Slide 10: the two lines under the figure. */
+.pr-notes { display: flex; flex-direction: column; gap: 6px; }
+
+/* KaTeX labels inside the slide-10 plot (foreignObject) */
+.pr-fo { height: 100%; display: flex; align-items: flex-end; gap: 12px; white-space: nowrap; line-height: 1; padding-bottom: 6px; box-sizing: border-box; }
+.pr-title-fo { font: 20px var(--font-display); color: var(--ink); }
+.pr-fo-note { font: 16px var(--font-body); color: var(--muted); }
+.pr-xq-fo { justify-content: center; font: 500 20px var(--font-body); color: var(--face-t); }

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An ELLIS UnConference 2026 tutorial on the shared ideas behind neural processes, amortized Bayesian optimization, tabular foundation models and simulation-based inference. Paris, 8 December 2026.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Amortized probabilistic ML · ELLIS UnConference 2026</title>
+  <link rel="stylesheet" href="part1/live/predictive.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="part1/live.js"></script>
+  <script defer src="part1/live/predictive.js"></script>
+  <script defer src="part1/live/network-weights.js"></script>
+  <script defer src="part1/live/network.js"></script>
+  <script>
+    // The banner is the pr-optimum plot of Part 1. Live.mount expects a reveal.js deck, so it gets a stand-in.
+    document.addEventListener("DOMContentLoaded", () => {
+      if (typeof Live === "undefined") return;
+      if (matchMedia("(max-width: 600px)").matches) document.querySelector(".banner").dataset.height = 600;
+      Live.mount({ getRevealElement: () => document, getCurrentSlide: () => null, on() {} });
+      const next = document.querySelector('.banner [data-act="new"]');
+      if (next) next.textContent = "New";
+    });
+  </script>
+</head>
+<body>
+  <main id="main">
+    <div class="demo banner wrap" data-live="pr-optimum" data-seed="251" data-points="6" data-height="250" data-main-label="network" data-ref-label="exact"></div>
+    <section class="hero wrap" aria-labelledby="title">
+      <p class="event-context">A tutorial at <a href="https://ellis-unconference.github.io/">ELLIS UnConference 2026</a></p>
+      <h1 id="title">Amortized probabilistic ML</h1>
+      <p class="subtitle">How neural processes, simulation-based inference and tabular foundation models are the same thing</p>
+      <p class="event-details"><time datetime="2026-12-08">8 December 2026</time> · 14:00–16:00 CET<br>Amphitheater Havane, Palais des Congrès de Paris</p>
+    </section>
+
+    <div class="introduction wrap">
+      <p>Probabilistic machine learning plays an important role in science by supporting prediction, inference and decision making under uncertainty. However, many probabilistic methods are computationally expensive or become infeasible for complex modelling tasks, which limits their practical use, especially when the same inference procedure must be repeated across many problems. Amortized methods address these computational limitations by training neural networks on a distribution of tasks, then applying them to new instances without retraining.</p>
+      <p>This tutorial examines the connections between neural processes and prior-data fitted networks, amortized Bayesian optimization, tabular foundation models and simulation-based inference. We use code examples and interactive visualisations to explain the shared ideas behind amortization, the training and inference methods, and how these are adapted to each application.</p>
+    </div>
+
+    <section class="programme wrap section" id="programme" aria-labelledby="programme-title">
+      <h2 id="programme-title">Programme</h2>
+      <table class="programme-table">
+        <thead><tr><th scope="col">Time (CET)</th><th scope="col">Topic</th></tr></thead>
+        <tbody>
+          <tr><td>14:00–14:30</td><td>
+            <details>
+              <summary>Neural processes and prior-data fitted networks</summary>
+              <p>We introduce amortization and its connection to meta learning through neural processes and prior-data fitted networks. We explain how the distribution of training tasks encodes prior assumptions and how the resulting predictions can be interpreted as approximate Bayesian inference.</p>
+            </details>
+          </td></tr>
+          <tr><td>14:30–14:55</td><td>
+            <details>
+              <summary>Amortized Bayesian optimization</summary>
+              <p>We explain how amortization can make Bayesian optimization more efficient through learned surrogate models, acquisition functions or policies that guide the overall optimization process.</p>
+            </details>
+          </td></tr>
+          <tr><td>14:55–15:20</td><td>
+            <details>
+              <summary>Tabular foundation models</summary>
+              <p>Synthetic tables generated from random causal graphs provide training tasks for predicting labels from observed rows. We connect this training procedure to tabular foundation models and examine the role of the data generation process, model scale and ensembling.</p>
+            </details>
+          </td></tr>
+          <tr><td>15:20–15:45</td><td>
+            <details>
+              <summary>Simulation-based inference</summary>
+              <p>We introduce simulation-based inference and its connections to the methods covered earlier, focusing on the transition from predicting observations to inferring model parameters. We cover amortized posterior estimation and its applications in scientific modelling.</p>
+            </details>
+          </td></tr>
+          <tr><td>15:45–16:00</td><td>
+            <details>
+              <summary>Discussion and Q&amp;A</summary>
+              <p>We discuss shared open problems, including the choice of training distributions, generalization to new tasks and the reliability of uncertainty estimates.</p>
+            </details>
+          </td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="people wrap section" id="people" aria-labelledby="speakers">
+      <h2 id="speakers">Speakers &amp; organisers</h2>
+      <ul class="speakers">
+        <li id="luigi">
+          <img src="images/luigi.png" width="320" height="320" alt="Luigi Acerbi">
+          <a href="https://lacerbi.github.io/">Luigi Acerbi</a>
+          <p>University of Helsinki<br>ELLIS Institute Finland</p>
+        </li>
+        <li id="heri">
+          <img src="images/heri.jpg" width="320" height="320" alt="Herilalaina Rakotoarison">
+          <a href="https://herilalaina.github.io/">Herilalaina Rakotoarison</a>
+          <p>University of Helsinki</p>
+        </li>
+        <li id="katharina">
+          <img src="images/katharina.jpg" width="320" height="320" alt="Katharina Eggensperger">
+          <a href="https://keggensperger.github.io/">Katharina Eggensperger</a>
+          <p>TU Dortmund University<br>Lamarr Institute<br>ELLIS Unit NRW</p>
+        </li>
+        <li id="julia">
+          <img src="images/julia.jpg" width="320" height="320" alt="Julia Linhart">
+          <a href="https://julialinhart.github.io/">Julia Linhart</a>
+          <p>New York University</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="people wrap section" aria-labelledby="advisors">
+      <h2 id="advisors">Scientific advisors</h2>
+      <ul class="speakers">
+        <li id="samuel">
+          <img src="images/samuel.png" width="320" height="320" alt="Samuel Kaski">
+          <a href="https://kaski-lab.com/">Samuel Kaski</a>
+          <p>ELLIS Institute Finland<br>Aalto University<br>University of Manchester</p>
+        </li>
+        <li id="paul">
+          <img src="images/paul.jpg" width="320" height="320" alt="Paul Bürkner">
+          <a href="https://paulbuerkner.com/">Paul Bürkner</a>
+          <p>TU Dortmund University</p>
+        </li>
+        <li id="marine">
+          <img src="images/marine.jpg" width="320" height="320" alt="Marine Le Morvan">
+          <a href="https://marinelm.github.io/">Marine Le Morvan</a>
+          <p>Inria</p>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="wrap section" id="affiliations" aria-label="Affiliations">
+      <ul class="affiliation-logos">
+        <li class="logo-helsinki"><a href="https://www.helsinki.fi/en"><img src="images/helsinki-horizontal.svg" alt="University of Helsinki"></a></li>
+        <li><a href="https://www.nyu.edu/"><img class="nyu-logo" src="images/nyu.svg" alt="New York University"></a></li>
+        <li><a href="https://www.tu-dortmund.de/en/"><img src="images/tu-dortmund.svg" alt="TU Dortmund University"></a></li>
+        <li><a href="https://lamarr-institute.org/"><img src="images/lamarr.svg" alt="Lamarr Institute"></a></li>
+        <li><a href="https://fcai.fi/"><img src="images/fcai.svg" alt="FCAI — Finnish Center for Artificial Intelligence"></a></li>
+      </ul>
+      <ul class="affiliation-logos research-logos">
+        <li><a href="https://www.ellisinstitute.fi/"><img src="images/ellis-finland.svg" alt="ELLIS Institute Finland"></a></li>
+        <li><a href="https://ellis-unit-nrw.github.io/"><img src="images/ellis-nrw.png" alt="ELLIS Unit NRW"></a></li>
+      </ul>
+    </footer>
+  </main>
+</body>
+</html>
