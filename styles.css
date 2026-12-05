@@ -16,6 +16,11 @@ p + p { margin-top: .9rem; }
 .subtitle { max-width: 760px; font-size: 1.35rem; line-height: 1.5; margin-top: .8rem; }
 .event-details { color: #555; margin-top: 1.25rem; font: .9375rem/1.7 Arial, sans-serif; }
 .introduction { padding-bottom: 2rem; }
+.introduction details { margin-top: .6rem; }
+.introduction summary { display: inline-block; list-style: none; cursor: pointer; color: #294d6b; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.introduction summary::-webkit-details-marker { display: none; }
+.introduction summary:hover { color: #111; }
+.introduction details p { margin-top: .9rem; }
 .section { padding-block: 1.8rem; border-top: 1px solid #ddd; }
 .programme-table { width: 100%; border-collapse: collapse; }
 .programme-table th { text-align: left; font-weight: 600; }
@@ -27,6 +32,10 @@ p + p { margin-top: .9rem; }
 .programme-table summary::-webkit-details-marker { display: none; }
 .programme-table summary:hover { color: #111; }
 .programme-table details p { margin-top: .5rem; }
+/* A picture from each part, to the right of its title. On phones it goes below the title. */
+.programme-table .topic { display: flex; align-items: flex-start; gap: 1.25rem; }
+.programme-table .topic details { flex: 1; min-width: 0; }
+.part-thumb { flex: none; display: block; width: 240px; height: auto; aspect-ratio: 5 / 2; border: 1px solid #e3e3e3; }
 .speakers { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(9rem, calc((100% - 4.5rem) / 4))), 1fr)); gap: 1.5rem; }
 .speakers > li { min-width: 0; }
 .speakers > li > img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center top; margin-bottom: .7rem; }
@@ -67,6 +76,8 @@ p + p { margin-top: .9rem; }
   .wrap { width: calc(100% - 2rem); }
   .hero { padding-top: 2rem; }
   .programme-table th:first-child, .programme-table td:first-child { width: 100px; padding-right: .8rem; }
+  .programme-table .topic { flex-direction: column; gap: .5rem; }
+  .part-thumb { width: 100%; }
   .speakers { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); gap: 1.5rem 1rem; }
   .affiliation-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1.5rem; }
   .affiliation-logos img { max-height: 72px; }

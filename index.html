@@ -67,8 +67,14 @@
     </section>
 
     <div class="introduction wrap">
-      <p>Probabilistic machine learning plays an important role in science by supporting prediction, inference and decision making under uncertainty. However, many probabilistic methods are computationally expensive or become infeasible for complex modelling tasks, which limits their practical use, especially when the same inference procedure must be repeated across many problems. Amortized methods address these computational limitations by training neural networks on a distribution of tasks, then applying them to new instances without retraining.</p>
-      <p>This tutorial examines the connections between neural processes and prior-data fitted networks, amortized Bayesian optimization, tabular foundation models and simulation-based inference. We use code examples and interactive visualisations to explain the shared ideas behind amortization, the training and inference methods, and how these are adapted to each application.</p>
+      <p><strong>We can train a network once on data simulated from a prior, then perform approximate Bayesian inference on new datasets in a single forward pass. Four fields use this recipe under different names. In this tutorial, we show how they relate and how to apply the recipe to your own problems, and perhaps you will pick up a few new tricks along the way.</strong></p>
+      <details>
+      <summary>More about the tutorial</summary>
+      <p>Many probabilistic methods solve each new problem from scratch. They refit a Gaussian process, rerun MCMC, optimize an acquisition function again or call a simulator thousands of times. Amortized methods do this work once in advance. They train a neural network on many tasks drawn from a prior or a simulator and then solve each new problem with a single forward pass. This makes them fast and lets them solve problems that would otherwise be intractable.</p>
+      <p>Several communities arrived at this idea on their own: neural processes and prior-data fitted networks in meta-learning, learned surrogates and acquisition functions in amortized Bayesian optimization, TabPFN and TabICL in tabular machine learning, and neural posterior estimation in simulation-based inference. Each community has its own vocabulary, benchmarks and architectures, and most researchers are familiar with one or two of them. Yet all of these methods follow the same recipe in four steps: (1) sample from the joint distribution of a generative model, (2) split each sample into context, query and target, (3) train the network on fresh samples, and (4) predict from real data. The fields differ mainly in the first two steps.</p>
+      <p>Part 1 of the tutorial showcases the recipe with a small transformer trained on datasets from a Gaussian process prior; the banner above runs this network. Parts 2 to 4 show how Bayesian optimization, tabular foundation models and simulation-based inference fill in the same steps, with code and interactive visualisations. We close with open problems that the fields share under different names, such as the choice of prior, distribution shift and calibration.</p>
+      <p>The tutorial is for PhD students, researchers and practitioners who know one or two of these areas and want to broaden their horizons, or who know probabilistic machine learning and want to understand amortization. We assume basic probability and deep learning. You should leave with a clear picture of how the fields relate, a recipe with code to apply to your own problems, and open problems that may lead to collaborations across fields.</p>
+      </details>
     </div>
 
     <section class="programme wrap section" id="programme" aria-labelledby="programme-title">
@@ -76,30 +82,34 @@
       <table class="programme-table">
         <thead><tr><th scope="col">Time (CET)</th><th scope="col">Topic</th></tr></thead>
         <tbody>
-          <tr><td>14:00–14:30</td><td>
+          <tr><td>14:00–14:30</td><td><div class="topic">
             <details>
               <summary>Neural processes and prior-data fitted networks</summary>
               <p>We introduce amortization and its connection to meta learning through neural processes and prior-data fitted networks. We explain how the distribution of training tasks encodes prior assumptions and how the resulting predictions can be interpreted as approximate Bayesian inference.</p>
             </details>
-          </td></tr>
-          <tr><td>14:30–14:55</td><td>
+            <img class="part-thumb" src="images/part1.png" width="600" height="240" alt="Functions drawn from the nine cells of a Gaussian process prior, the simulator and one simulated dataset.">
+          </div></td></tr>
+          <tr><td>14:30–14:55</td><td><div class="topic">
             <details>
               <summary>Amortized Bayesian optimization</summary>
               <p>We explain how amortization can make Bayesian optimization more efficient through learned surrogate models, acquisition functions or policies that guide the overall optimization process.</p>
             </details>
-          </td></tr>
-          <tr><td>14:55–15:20</td><td>
+            <img class="part-thumb" src="images/part2.png" width="600" height="240" alt="A network's predictions of an objective from four evaluations, with the expected improvement below and the next evaluation marked.">
+          </div></td></tr>
+          <tr><td>14:55–15:20</td><td><div class="topic">
             <details>
               <summary>Tabular foundation models</summary>
               <p>Synthetic tables generated from random causal graphs provide training tasks for predicting labels from observed rows. We connect this training procedure to tabular foundation models and examine the role of the data generation process, model scale and ensembling.</p>
             </details>
-          </td></tr>
-          <tr><td>15:20–15:45</td><td>
+            <img class="part-thumb" src="images/part3.png" width="600" height="240" alt="Decision boundaries of four kinds of model and the first rows of the tables they label.">
+          </div></td></tr>
+          <tr><td>15:20–15:45</td><td><div class="topic">
             <details>
               <summary>Simulation-based inference</summary>
               <p>We introduce simulation-based inference and its connections to the methods covered earlier, focusing on the transition from predicting observations to inferring model parameters. We cover amortized posterior estimation and its applications in scientific modelling.</p>
             </details>
-          </td></tr>
+            <img class="part-thumb" src="images/part4.png" width="600" height="240" alt="Observed points next to a network's posterior over the lengthscale and output scale of a Gaussian process, and the exact posterior.">
+          </div></td></tr>
           <tr><td>15:45–16:00</td><td>
             <details>
               <summary>Discussion and Q&amp;A</summary>
