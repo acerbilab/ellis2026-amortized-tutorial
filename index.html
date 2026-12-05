@@ -33,6 +33,17 @@
       Live.mount({ getRevealElement: () => document, getCurrentSlide: () => null, on() {} });
       const next = document.querySelector('.banner [data-act="new"]');
       if (next) next.textContent = "New";
+      // A hint in the corner of the plot. It fades out after the first click on the plot or on New.
+      const banner = document.querySelector(".banner");
+      const hint = document.createElement("p");
+      hint.className = "banner-hint";
+      hint.innerHTML = '<span class="pointer">Click</span><span class="touch">Tap</span> to add or remove points';
+      banner.append(hint);
+      // The listeners go on the plot and the button themselves. A click on the plot redraws it at once, so the element
+      // that was clicked is no longer in the page when the click reaches the banner.
+      const used = () => banner.classList.add("used");
+      banner.querySelector(".plot")?.addEventListener("click", used);
+      next?.addEventListener("click", used);
       // The (?) after New. Hover shows the explanation. A click or tap keeps it open until the next click elsewhere or Escape.
       const bar = document.querySelector(".banner .pr-bar"), tip = document.getElementById("banner-tip");
       if (!bar || !tip) return;
@@ -75,6 +86,7 @@
       <p>Part 1 of the tutorial showcases the recipe with a small transformer trained on datasets from a Gaussian process prior; the banner above runs this network. Parts 2 to 4 show how Bayesian optimization, tabular foundation models and simulation-based inference fill in the same steps, with code and interactive visualisations. We close with open problems that the fields share under different names, such as the choice of prior, distribution shift and calibration.</p>
       <p>The tutorial is for PhD students, researchers and practitioners who know one or two of these areas and want to broaden their horizons, or who know probabilistic machine learning and want to understand amortization. We assume basic probability and deep learning. You should leave with a clear picture of how the fields relate, a recipe with code to apply to your own problems, and open problems that may lead to collaborations across fields.</p>
       </details>
+      <p class="notice">The tutorial material will be added to this page soon.</p>
     </div>
 
     <section class="programme wrap section" id="programme" aria-labelledby="programme-title">

@@ -15,6 +15,7 @@ p + p { margin-top: .9rem; }
 .event-context a { color: inherit; }
 .subtitle { max-width: 760px; font-size: 1.35rem; line-height: 1.5; margin-top: .8rem; }
 .event-details { color: #555; margin-top: 1.25rem; font: .9375rem/1.7 Arial, sans-serif; }
+.notice { width: fit-content; margin-top: 1.25rem; padding: .5rem .9rem; border-left: 3px solid #294d6b; background: #f2f4f6; color: #252525; font: 1rem/1.6 Arial, sans-serif; }
 .introduction { padding-bottom: 2rem; }
 .introduction details { margin-top: .6rem; }
 .introduction summary { display: inline-block; list-style: none; cursor: pointer; color: #294d6b; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
@@ -69,12 +70,18 @@ p + p { margin-top: .9rem; }
 .banner .help { pointer-events: auto; appearance: none; width: 1.15rem; height: 1.15rem; padding: 0; border: 1px solid #294d6b; border-radius: 50%; background: #fff; color: #294d6b; font: .75rem/1 Arial, sans-serif; cursor: pointer; }
 .banner .help:hover { color: #111; border-color: #111; }
 .banner .help:focus-visible { outline: 2px solid #294d6b; outline-offset: 2px; }
+/* The hint in the top left corner of the plot, or the bottom left on phones, where the legend can fill the top. On devices without a mouse it says "Tap" instead of "Click". */
+.banner-hint { position: absolute; z-index: 1; top: 1.5rem; left: 0; margin: 0; padding: .15rem .4rem; background: rgb(255 255 255 / .85); font: .8125rem/1.5 Arial, sans-serif; color: #294d6b; pointer-events: none; transition: opacity .4s; }
+.banner.used .banner-hint { opacity: 0; }
+.banner-hint .touch { display: none; }
+@media (hover: none) { .banner-hint .pointer { display: none; } .banner-hint .touch { display: inline; } }
 .banner-tip { display: none; }
 .banner .banner-tip { position: absolute; top: 100%; right: 0; width: min(24rem, calc(100vw - 2rem)); margin: .3rem 0 0; padding: .6rem .75rem; pointer-events: auto; background: #fff; border: 1px solid #ddd; box-shadow: 0 2px 8px rgb(0 0 0 / .12); font: .8125rem/1.5 Arial, sans-serif; color: #252525; }
 .banner .help:hover ~ .banner-tip, .banner .help:focus-visible ~ .banner-tip, .banner .banner-tip.open { display: block; }
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 2rem); }
   .hero { padding-top: 2rem; }
+  .banner-hint { top: auto; bottom: 0; }
   .programme-table th:first-child, .programme-table td:first-child { width: 100px; padding-right: .8rem; }
   .programme-table .topic { flex-direction: column; gap: .5rem; }
   .part-thumb { width: 100%; }
