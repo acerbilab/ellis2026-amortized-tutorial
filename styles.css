@@ -33,10 +33,13 @@ p + p { margin-top: .9rem; }
 .programme-table summary::-webkit-details-marker { display: none; }
 .programme-table summary:hover { color: #111; }
 .programme-table details p { margin-top: .5rem; }
-/* A picture from each part, to the right of its title. On phones it goes below the title. */
-.programme-table .topic { display: flex; align-items: flex-start; gap: 1.25rem; }
-.programme-table .topic details { flex: 1; min-width: 0; }
-.part-thumb { flex: none; display: block; width: 240px; height: auto; aspect-ratio: 5 / 2; border: 1px solid #e3e3e3; }
+/* The notebook's badges, one above the other, and a picture from the slides of each part. On phones both go below the title. */
+.programme-table .nb { width: calc(117px + 1.25rem); padding-left: 1.25rem; }
+.programme-table td.nb a { display: block; width: 117px; }
+.programme-table td.nb a + a { margin-top: .4rem; }
+.programme-table td.nb img { display: block; }
+.programme-table .slides { width: calc(240px + 1.25rem); padding-left: 1.25rem; }
+.part-thumb { display: block; width: 240px; height: auto; aspect-ratio: 5 / 2; border: 1px solid #e3e3e3; }
 .speakers { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(9rem, calc((100% - 4.5rem) / 4))), 1fr)); gap: 1.5rem; }
 .speakers > li { min-width: 0; }
 .speakers > li > img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center top; margin-bottom: .7rem; }
@@ -83,7 +86,15 @@ p + p { margin-top: .9rem; }
   .hero { padding-top: 2rem; }
   .banner-hint { top: auto; bottom: 0; }
   .programme-table th:first-child, .programme-table td:first-child { width: 100px; padding-right: .8rem; }
-  .programme-table .topic { flex-direction: column; gap: .5rem; }
+  .programme-table, .programme-table thead, .programme-table tbody { display: block; }
+  .programme-table tr { display: grid; grid-template-columns: 100px minmax(0, 1fr); border-bottom: 1px solid #ddd; }
+  .programme-table tbody tr:last-child { border-bottom: 0; }
+  .programme-table th, .programme-table td { border-bottom: 0; }
+  .programme-table th.nb, .programme-table th.slides, .programme-table td.nb:empty, .programme-table td.slides:empty { display: none; }
+  .programme-table td:nth-child(2) { padding-bottom: .3rem; }
+  .programme-table td.nb, .programme-table td.slides { grid-column: 2; width: auto; padding: 0 0 .8rem; }
+  .programme-table td.nb { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .programme-table td.nb a + a { margin-top: 0; }
   .part-thumb { width: 100%; }
   .speakers { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); gap: 1.5rem 1rem; }
   .affiliation-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1.5rem; }

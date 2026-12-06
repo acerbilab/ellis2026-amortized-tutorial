@@ -1,0 +1,3 @@
+# Weights that the notebooks train when they run. The checkpoints in checkpoints/ are tracked.
+/*.pt
+__pycache__/

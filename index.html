@@ -92,42 +92,41 @@
     <section class="programme wrap section" id="programme" aria-labelledby="programme-title">
       <h2 id="programme-title">Programme</h2>
       <table class="programme-table">
-        <thead><tr><th scope="col">Time (CET)</th><th scope="col">Topic</th></tr></thead>
+        <thead><tr><th scope="col">Time (CET)</th><th scope="col">Topic</th><th scope="col" class="nb">Notebook</th><th scope="col" class="slides">Slides</th></tr></thead>
         <tbody>
-          <tr><td>14:00–14:30</td><td><div class="topic">
+          <tr><td>14:00–14:30</td><td>
             <details>
               <summary>Neural processes and prior-data fitted networks</summary>
               <p>We introduce amortization and its connection to meta learning through neural processes and prior-data fitted networks. We explain how the distribution of training tasks encodes prior assumptions and how the resulting predictions can be interpreted as approximate Bayesian inference.</p>
             </details>
-            <img class="part-thumb" src="images/part1.png" width="600" height="240" alt="Functions drawn from the nine cells of a Gaussian process prior, the simulator and one simulated dataset.">
-          </div></td></tr>
-          <tr><td>14:30–14:55</td><td><div class="topic">
+          </td><td class="nb">
+            <a href="https://github.com/acerbilab/ellis2026-amortized-tutorial/blob/main/notebooks/pfn_np.ipynb"><img src="images/badge-github.svg" width="117" height="20" alt="View the notebook on GitHub"></a>
+            <a href="https://colab.research.google.com/github/acerbilab/ellis2026-amortized-tutorial/blob/main/notebooks/pfn_np.ipynb"><img src="images/badge-colab.svg" width="117" height="20" alt="Open the notebook in Google Colab"></a>
+          </td><td class="slides"><img class="part-thumb" src="images/part1.png" width="600" height="240" alt="Functions drawn from the nine cells of a Gaussian process prior, the simulator and one simulated dataset."></td></tr>
+          <tr><td>14:30–14:55</td><td>
             <details>
               <summary>Amortized Bayesian optimization</summary>
               <p>We explain how amortization can make Bayesian optimization more efficient through learned surrogate models, acquisition functions or policies that guide the overall optimization process.</p>
             </details>
-            <img class="part-thumb" src="images/part2.png" width="600" height="240" alt="A network's predictions of an objective from four evaluations, with the expected improvement below and the next evaluation marked.">
-          </div></td></tr>
-          <tr><td>14:55–15:20</td><td><div class="topic">
+          </td><td class="nb"></td><td class="slides"><img class="part-thumb" src="images/part2.png" width="600" height="240" alt="A network's predictions of an objective from four evaluations, with the expected improvement below and the next evaluation marked."></td></tr>
+          <tr><td>14:55–15:20</td><td>
             <details>
               <summary>Tabular foundation models</summary>
               <p>Synthetic tables generated from random causal graphs provide training tasks for predicting labels from observed rows. We connect this training procedure to tabular foundation models and examine the role of the data generation process, model scale and ensembling.</p>
             </details>
-            <img class="part-thumb" src="images/part3.png" width="600" height="240" alt="Decision boundaries of four kinds of model and the first rows of the tables they label.">
-          </div></td></tr>
-          <tr><td>15:20–15:45</td><td><div class="topic">
+          </td><td class="nb"></td><td class="slides"><img class="part-thumb" src="images/part3.png" width="600" height="240" alt="Decision boundaries of four kinds of model and the first rows of the tables they label."></td></tr>
+          <tr><td>15:20–15:45</td><td>
             <details>
               <summary>Simulation-based inference</summary>
               <p>We introduce simulation-based inference and its connections to the methods covered earlier, focusing on the transition from predicting observations to inferring model parameters. We cover amortized posterior estimation and its applications in scientific modelling.</p>
             </details>
-            <img class="part-thumb" src="images/part4.png" width="600" height="240" alt="Observed points next to a network's posterior over the lengthscale and output scale of a Gaussian process, and the exact posterior.">
-          </div></td></tr>
+          </td><td class="nb"></td><td class="slides"><img class="part-thumb" src="images/part4.png" width="600" height="240" alt="Observed points next to a network's posterior over the lengthscale and output scale of a Gaussian process, and the exact posterior."></td></tr>
           <tr><td>15:45–16:00</td><td>
             <details>
               <summary>Discussion and Q&amp;A</summary>
               <p>We discuss shared open problems, including the choice of training distributions, generalization to new tasks and the reliability of uncertainty estimates.</p>
             </details>
-          </td></tr>
+          </td><td class="nb"></td><td class="slides"></td></tr>
         </tbody>
       </table>
     </section>
