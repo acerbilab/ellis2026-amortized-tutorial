@@ -1,10 +1,10 @@
 # Amortized probabilistic ML
 
-How neural processes, simulation-based inference and tabular foundation models are the same thing.
+**How neural processes, simulation-based inference and tabular foundation models are the same thing.**
 A tutorial at the ELLIS UnConference 2026 in Paris, on 8 December 2026:
 https://acerbilab.org/ellis2026-amortized-tutorial/
 
-Luigi Acerbi, Herilalaina Rakotoarison, Katharina Eggensperger and Julia Linhart
+*Luigi Acerbi, Herilalaina Rakotoarison, Katharina Eggensperger and Julia Linhart*
 
 ## Notebooks
 
@@ -23,8 +23,3 @@ cd ellis2026-amortized-tutorial/notebooks
 pip install torch matplotlib ipywidgets jupyterlab
 jupyter lab
 ```
-
-## Website
-
-The website is `index.html`, with `styles.css` and `images/`. `part1/` holds the code of its interactive
-banner, which runs the trained network of Part 1 in the browser.
