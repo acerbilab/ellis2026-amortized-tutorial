@@ -39,7 +39,7 @@ def train(model, sample_batch, steps=1000, loss_fn=None, *, optimizer=None, on_s
     """Sample new tasks for each gradient step.
 
     loss_fn(logits, targets) replaces the cross-entropy over the bins. optimizer and on_step(step, losses, optimizer)
-    let a long run keep its own optimizer and save checkpoints (Part 2).
+    let a caller keep its own optimizer and run code after each step, for example to save checkpoints.
     """
     model.train()
     if optimizer is None:
