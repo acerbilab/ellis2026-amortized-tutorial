@@ -35,18 +35,26 @@ class ConditionalTransformer(nn.Module):
         return self.head(hidden[:, context.shape[1]:])
 
 
-def train(model, sample_batch, steps=1000):
-    """Sample new tasks for each gradient step."""
+def train(model, sample_batch, steps=1000, loss_fn=None, *, optimizer=None, on_step=None):
+    """Sample new tasks for each gradient step.
+
+    loss_fn(logits, targets) replaces the cross-entropy over the bins. optimizer and on_step(step, losses, optimizer)
+    let a long run keep its own optimizer and save checkpoints (Part 2).
+    """
     model.train()
-    optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
+    if optimizer is None:
+        optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
     losses = []
-    for _ in range(steps):
+    for step in range(steps):
         context, queries, targets = sample_batch()
         logits = model(context, queries)
-        loss = F.cross_entropy(logits.flatten(0, 1), targets.flatten())
+        loss = (F.cross_entropy(logits.flatten(0, 1), targets.flatten())
+                if loss_fn is None else loss_fn(logits, targets))
         optimizer.zero_grad()
         loss.backward()
         optimizer.step()
         losses.append(loss.item())
+        if on_step is not None:
+            on_step(step + 1, losses, optimizer)
     model.eval()
     return losses

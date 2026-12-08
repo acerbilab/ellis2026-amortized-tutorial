@@ -20,15 +20,30 @@ def gp_covariance(x, length, scale, noise=NOISE):
     return scale[:, None, None] ** 2 * kernel + (noise ** 2 + 1e-5) * torch.eye(x.shape[1])
 
 
-def simulate(batch=32, points=32):
-    """Draws theta from the prior, then a dataset from the GP with fixed observation noise."""
-    parameters = torch.randint(3, (batch, 2))
+def simulate(batch=32, points=32, *, grid=None, parameters=None, noise=NOISE):
+    """Draws theta from the prior, then a dataset from the GP with fixed observation noise.
+
+    Part 2 fixes the inputs to a grid, theta to the indices (lengthscale, output scale) and the noise.
+    """
+    if parameters is None:
+        parameters = torch.randint(3, (batch, 2))
+    else:
+        parameters = torch.as_tensor(parameters, dtype=torch.long).expand(batch, 2)
+        if ((parameters < 0) | (parameters >= 3)).any():
+            raise ValueError("Parameter indices must be between 0 and 2.")
     length = LENGTHS[parameters[:, 0]]
     scale = OUTPUT_SCALES[parameters[:, 1]]
-    x = 2 * torch.rand(batch, points) - 1
+    if grid is None:
+        x = 2 * torch.rand(batch, points) - 1
+    else:
+        grid = torch.as_tensor(grid, dtype=LENGTHS.dtype)
+        if grid.ndim != 1 or len(grid) == 0:
+            raise ValueError("grid must be a nonempty one-dimensional tensor.")
+        x = grid.expand(batch, -1)
+        points = len(grid)
     chol = torch.linalg.cholesky(gp_covariance(x, length, scale, noise=0))
     f = (chol @ torch.randn(batch, points, 1)).squeeze(-1)
-    y = f + NOISE * torch.randn(batch, points)
+    y = f + noise * torch.randn(batch, points)
     return x, y, parameters
 
 
